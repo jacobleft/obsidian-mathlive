@@ -280,8 +280,7 @@ class MathLiveWidget extends WidgetType {
 			});
 		};
 
-		// Turns an inline formula into a full-line one, or back. The ✨ menu holds it, so every
-		// formula keeps three buttons.
+		// Converts from the ✨ menu or the direct conversion button.
 		const convertFormula = () => {
 			const delimiter = this.isInline ? 1 : 2;
 			const from = Number.parseInt(mfe.dataset.from ?? "", 10) - delimiter;
@@ -342,6 +341,16 @@ class MathLiveWidget extends WidgetType {
 			event.preventDefault();
 			event.stopPropagation();
 			this.showMenu(aiButton, magicEdit, scanClipboardImage, CAN_SCAN_SCREEN ? scanScreenArea : scanPhoto, drawFormula, findFormula, convertFormula);
+		});
+		const convertButton = addButton(
+			"obsidian-mathlive-widget-convert-button",
+			this.isInline ? "panel-top" : "text-cursor-input",
+			this.isInline ? "Convert to display math" : "Convert to inline math"
+		);
+		convertButton.addEventListener("click", (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			convertFormula();
 		});
 		const expandButton = addButton("obsidian-mathlive-widget-expand-button", "maximize-2", "Expand");
 		expandButton.addEventListener("click", (event) => {

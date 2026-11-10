@@ -77,7 +77,7 @@ test.describe("\\hline in tables", () => {
 		await expect.poll(() => drawnLines(field)).toBe(1);
 		await expect.poll(() => noteText(page)).toContain("a & b\\\\ \\hline c & d");
 
-		await page.keyboard.press("Control+z");
+		await page.keyboard.press("ControlOrMeta+z");
 		await expect.poll(() => drawnLines(field)).toBe(0);
 		await expect.poll(() => noteText(page)).not.toContain("\\hline");
 	});
