@@ -1,6 +1,6 @@
 {
 	"name": "obsidian-mathlive",
-	"version": "2.13.301",
+	"version": "2.13.302",
 	"description": "Visual math editor and formula image scanner for Obsidian",
 	"main": "main.js",
 	"scripts": {

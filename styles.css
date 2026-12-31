@@ -255,6 +255,17 @@ body.mathlive-grey-background .obsidian-mathlive-codemirror-wrapper .mathlive-fi
   flex: none;
 }
 
+/* Equation Refs supplies the same labels used in Reading View and reference links. */
+.mathlive-equation-number {
+  flex: none;
+  width: var(--mathlive-equation-number-width);
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--eqref-number-font, var(--font-text));
+  font-size: var(--eqref-number-size, 1em);
+  color: var(--eqref-number-color, var(--text-normal));
+}
+
 /* Full-line formulas: inside the input, right of MathLive's keyboard and ☰ buttons and the same
    size, so they read as one row of controls. */
 .obsidian-mathlive-codemirror-wrapper:not(.inline) .mathlive-field {
@@ -265,7 +276,7 @@ body.mathlive-grey-background .obsidian-mathlive-codemirror-wrapper .mathlive-fi
 .obsidian-mathlive-codemirror-wrapper:not(.inline) .obsidian-mathlive-widget-buttons {
   position: absolute;
   top: calc(5px + var(--mathlive-block-padding, 0px));
-  right: 5px;
+  right: calc(5px + var(--mathlive-equation-number-width, 0px));
   gap: 4px;
 }
 

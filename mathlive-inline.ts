@@ -35,6 +35,7 @@ import { openMagicEditPopover } from "./magic-edit";
 import { toMathJaxLatex } from "./mathjax-latex";
 import { toEditorLatex, toNoteLatex } from "./line-breaks";
 import type { PluginSettings } from "./settings";
+import { equationRefsInMathLive } from "./equation-refs";
 
 interface WidgetConfig {
 	from: number;
@@ -911,6 +912,7 @@ export function createInlineMathEditorExtension(hooks: WidgetHooks): Extension {
 				EditorView.atomicRanges.of((view) => view.state.field(field)),
 				keepSelectionOutsideFormulas(field),
 				enterMathLiveOnArrow(hooks.getSettings),
+				equationRefsInMathLive(hooks.app),
 			];
 		},
 	});
